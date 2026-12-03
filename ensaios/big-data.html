@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Big Data: dados abertos, LGPD e a cidade que sabe demais · SmartcityES</title>
+<meta name="description" content="O que é Big Data, o que são dados abertos e o que a LGPD protege: uma introdução com fontes oficiais para entender dados em cidades inteligentes.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartcityES">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Big Data: dados abertos, LGPD e a cidade que sabe demais · SmartcityES">
+<meta property="og:description" content="O que é Big Data, o que são dados abertos e o que a LGPD protege: uma introdução com fontes oficiais para entender dados em cidades inteligentes.">
+<meta property="og:url" content="https://smartcityes.com.br/ensaios/big-data.html">
+<meta property="og:image" content="https://smartcityes.com.br/compartilhar.jpg">
+<meta property="og:image:secure_url" content="https://smartcityes.com.br/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SmartcityES: cidades que aprendem, decidem e evoluem">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://smartcityes.com.br/ensaios/big-data.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D0E12;
+    --bg-raised:#15171D;
+    --line:#24262E;
+    --orange:#FF5A00;
+    --text:#F4F3F0;
+    --text-dim:#9C9DA5;
+    --text-faint:#5C5D66;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Inter Tight', sans-serif;
+    font-weight:600;
+    letter-spacing:-0.02em;
+  }
+  a{color:inherit;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--orange); outline-offset:3px;}
+
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(13,14,18,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 32px;
+    max-width:760px; margin:0 auto;
+  }
+  .logo{font-family:'Inter Tight', sans-serif; font-weight:700; font-size:18px;}
+  .logo span{color:var(--orange);}
+  .voltar{font-size:14px; color:var(--text-dim); text-decoration:none;}
+  .voltar:hover{color:var(--text);}
+
+  article{
+    max-width:680px;
+    margin:0 auto;
+    padding:80px 32px 120px;
+  }
+  .tag{
+    display:inline-block;
+    font-size:12px; font-weight:600; letter-spacing:0.1em;
+    color:var(--orange); text-transform:uppercase;
+    margin-bottom:20px;
+  }
+  h1.titulo{
+    font-size:clamp(30px, 5vw, 42px);
+    line-height:1.15;
+    margin-bottom:20px;
+  }
+  .autoria{
+    font-size:14px;
+    color:var(--text-faint);
+    padding-bottom:36px;
+    margin-bottom:36px;
+    border-bottom:1px solid var(--line);
+  }
+  .corpo p{
+    text-align:justify; hyphens:auto; -webkit-hyphens:auto;
+    font-size:17px;
+    color:#DEDCD6;
+    margin-bottom:22px;
+  }
+  .corpo h2{
+    font-size:21px;
+    margin-top:48px;
+    margin-bottom:18px;
+    color:var(--text);
+  }
+  .corpo em{
+    color:var(--orange);
+    font-style:normal;
+  }
+  blockquote{
+    margin:44px 0;
+    padding:24px 28px;
+    background:var(--bg-raised);
+    border-left:3px solid var(--orange);
+    border-radius:0 6px 6px 0;
+    font-size:16px;
+    color:var(--text-dim);
+    font-style:italic;
+  }
+  blockquote cite{
+    display:block;
+    margin-top:12px;
+    font-size:13px;
+    font-style:normal;
+    color:var(--text-faint);
+  }
+  .corpo ul,.corpo ol{margin:0 0 22px 22px; color:#DEDCD6; font-size:17px;}
+  .corpo li{margin-bottom:10px; text-align:justify; hyphens:auto; -webkit-hyphens:auto;}
+  .corpo a{color:var(--orange);}
+  .refs{margin-top:44px; padding-top:24px; border-top:1px solid var(--line); font-size:14px; color:var(--text-dim);}
+  .refs h2{font-size:16px; margin:0 0 14px;}
+  .refs li{font-size:14px; color:var(--text-dim);}
+  .rodape-artigo{
+    margin-top:56px;
+    padding-top:28px;
+    border-top:1px solid var(--line);
+  }
+  .rodape-artigo a{
+    font-size:14px; font-weight:600;
+    color:var(--orange);
+    text-decoration:none;
+  }
+
+  footer{padding:40px 32px; border-top:1px solid var(--line);}
+  .footer-inner{
+    max-width:680px; margin:0 auto;
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:12px;
+    font-size:13px; color:var(--text-faint);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="../index.html" class="logo">smartcity<span>es</span></a>
+    <a href="../index.html#producoes" class="voltar">← Produções</a>
+  </nav>
+</header>
+
+<article>
+  <span class="tag">Explicativo</span>
+  <h1 class="titulo">Big Data: dados abertos, LGPD e a cidade que sabe demais</h1>
+  <p class="autoria">Por Equipe SmartcityES</p>
+
+  <div class="corpo">
+    <p>Cada cartão de transporte passado na catraca, cada chamado registrado na prefeitura e cada sensor de trânsito gera um dado. Sozinho, ele diz pouco. Reunidos aos milhões, eles começam a mostrar como a cidade funciona. É aí que entra o <em>Big Data</em>, e junto com ele duas perguntas que toda cidade inteligente precisa responder: quem pode ver esses dados, e quem protege as pessoas por trás deles?</p>
+
+    <h2>O que é Big Data</h2>
+    <p>Em nosso glossário, Big Data são conjuntos de dados tão grandes e complexos que exigem ferramentas específicas para serem coletados, armazenados e analisados. Souza, Almeida e Souza (2018) o descrevem como um fenômeno tecnológico e humano, no qual são produzidos dados em diversos formatos, a partir do crescimento e da integração de grandes volumes de dados digitais e das ferramentas para produzir, compartilhar e analisar esses dados.</p>
+    <p>Para caracterizá-lo, a literatura usa os chamados "Vs". O modelo original, de Doug Laney (2001), tem três:</p>
+    <ul>
+      <li><strong>Volume:</strong> a quantidade de dados.</li>
+      <li><strong>Variedade:</strong> os muitos formatos (texto, imagem, sensores, planilhas).</li>
+      <li><strong>Velocidade:</strong> o ritmo em que os dados são gerados e precisam ser tratados.</li>
+    </ul>
+    <p>Autores posteriores acrescentaram a <strong>veracidade</strong> (a qualidade e a confiabilidade das fontes) e o <strong>valor</strong> (a relevância dos dados depois de processados), chegando aos "5 Vs". O mesmo estudo observa que o número de Vs cresce conforme o autor, o que mostra que não há um modelo único.</p>
+    <p>Um alerta que vale para cidades: dado em grande quantidade não é sinônimo de dado bom. Sem veracidade, o volume só multiplica o erro.</p>
+
+    <h2>Dados abertos: quando o dado público é de todos</h2>
+    <p>O Decreto nº 8.777, de 11 de maio de 2016, instituiu a Política de Dados Abertos do Poder Executivo federal. Ele define <em>dados abertos</em> como dados acessíveis ao público, em meio digital, estruturados em formato aberto, processáveis por máquina, referenciados na internet e disponibilizados sob licença que permita o livre uso, exigindo apenas a citação da autoria ou da fonte.</p>
+    <p>Entre os princípios do decreto estão:</p>
+    <ul>
+      <li>a publicidade como regra e o sigilo como exceção;</li>
+      <li>o acesso irrestrito às bases, em formato aberto e legíveis por máquina;</li>
+      <li>o reuso livre dos dados publicados;</li>
+      <li>a atualização periódica e a designação clara do responsável por cada base.</li>
+    </ul>
+    <p>Entre os objetivos, o decreto cita fortalecer a transparência, fomentar o controle social, a pesquisa e a inovação, e facilitar o intercâmbio de dados entre órgãos. Ele vale para o Executivo federal, mas serve de referência para estados e municípios.</p>
+
+    <h2>LGPD: o outro lado da moeda</h2>
+    <p>Dado aberto não pode ser dado pessoal exposto. Quem faz esse equilíbrio no Brasil é a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709, de 14 de agosto de 2018). Alguns conceitos do art. 5º:</p>
+    <ul>
+      <li><strong>Dado pessoal:</strong> informação relacionada a pessoa natural identificada ou identificável.</li>
+      <li><strong>Dado pessoal sensível:</strong> o que trata de origem racial ou étnica, convicção religiosa, opinião política, saúde, vida sexual, dado genético ou biométrico, entre outros, quando ligado a uma pessoa.</li>
+      <li><strong>Anonimização:</strong> uso de meios técnicos razoáveis pelos quais o dado deixa de poder ser associado, direta ou indiretamente, a um indivíduo.</li>
+      <li><strong>Titular:</strong> a pessoa a quem os dados se referem.</li>
+    </ul>
+    <p>O art. 6º lista dez princípios, entre eles finalidade, necessidade, transparência, segurança, não discriminação e responsabilização. Na prática: coletar só o necessário, para um fim claro, e responder por isso.</p>
+    <p>O art. 18 garante direitos ao titular, como confirmar se há tratamento de seus dados, acessá-los, corrigi-los, pedir eliminação de dados desnecessários ou tratados em desconformidade, e saber com quem foram compartilhados. E o art. 23 trata do poder público: ele deve tratar dados para atender a finalidade pública, informar de forma clara e atualizada em que situações o faz, preferencialmente em seus sites, e indicar um encarregado.</p>
+
+    <h2>Onde a cidade inteligente se decide</h2>
+    <p>Dados abertos pedem transparência. A LGPD pede proteção. Uma cidade inteligente precisa das duas coisas ao mesmo tempo, e é nessa tensão que a governança acontece. É a pergunta do nosso ensaio <a href="admiravel-mundo-novo.html">Oh, Admirável Mundo Novo!</a>: quem decide o que é coletado, para quê e com que limites?</p>
+    <p>Um roteiro da equipe, a partir da LGPD, para olhar qualquer projeto que use dados da população:</p>
+    <ol>
+      <li>Para que serve este dado? A finalidade está clara?</li>
+      <li>Só se coleta o necessário?</li>
+      <li>Os dados publicados estão anonimizados?</li>
+      <li>A população sabe, de forma simples, o que é coletado? O site informa e indica um encarregado?</li>
+      <li>Quem é o responsável pela base e como se pede correção?</li>
+    </ol>
+    <p>Veja também, no <a href="glossario.html">glossário</a>, os termos Dados abertos, Governança de dados, LGPD e Interoperabilidade. E o artigo sobre <a href="e-governo.html">e-Governo</a> mostra como a lei de governo digital se liga a esses princípios.</p>
+
+    <div class="refs">
+      <h2>Fontes</h2>
+      <ul>
+        <li>BRASIL. <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm" target="_blank" rel="noopener">Lei nº 13.709, de 14 de agosto de 2018</a> (LGPD). Planalto.</li>
+        <li>BRASIL. <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm" target="_blank" rel="noopener">Decreto nº 8.777, de 11 de maio de 2016</a> (Política de Dados Abertos do Poder Executivo federal), com alterações posteriores. Planalto.</li>
+        <li>SOUZA, Marcos de; ALMEIDA, Fernanda Gomes; SOUZA, Renato Rocha. <a href="https://repositorio.ufmg.br/bitstream/1843/40399/2/2018_O%20TERMO%20BIG%20DATA-%20quebra%20de%20paradigma%20dos%20n-V%e2%80%99s.pdf" target="_blank" rel="noopener">O termo Big Data: quebra de paradigma dos n-V's</a>. II Workshop de Informação, Dados e Tecnologia (UFPB). UFMG e FGV, c. 2018.</li>
+        <li>Definição de Big Data: <a href="glossario.html">Glossário SmartcityES</a>, com base na <a href="https://cartacidadesinteligentes.org.br/carta/parte-4/glossario" target="_blank" rel="noopener">Carta Brasileira para Cidades Inteligentes</a>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rodape-artigo">
+    <a href="../index.html#producoes">← Voltar para Produções</a>
+  </div>
+</article>
+
+<footer>
+  <div class="footer-inner">
+    <span>smartcityes.com.br</span>
+    <span>Produção e Design: Vera Rosendo · Desenvolvimento técnico: Claude (AI)</span>
+  </div>
+</footer>
+
+</body>
+</html>
