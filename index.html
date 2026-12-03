@@ -355,7 +355,7 @@
   }
   .sobre-inner{max-width:640px; margin:0 auto; text-align:left;}
   .sobre h2{font-size:26px; margin-bottom:20px;}
-  .sobre p{font-size:16px; color:var(--text-dim); margin-bottom:16px;}
+  .sobre p{text-align:justify; hyphens:auto; -webkit-hyphens:auto; font-size:16px; color:var(--text-dim); margin-bottom:16px;}
   .sobre p:last-child{margin-bottom:0;}
 
   /* ===== EQUIPE ===== */
@@ -541,8 +541,14 @@
         </div>
       </div>
 
-      <div class="card card-empty">
-        Em breve: a próxima produção da equipe entra aqui.
+      <div class="card">
+        <span class="tag">Parceria</span>
+        <h3>Do Dado ao Banco</h3>
+        <p>Uma apostila online para quem nunca viu um banco de dados: parte do exemplo do dia a dia, explica cada termo técnico em linguagem simples e avança em exercícios pequenos, do primeiro passo até o banco pronto.</p>
+        <div class="meta">
+          <span>Vera Rosendo e Claude</span>
+          <a href="https://do-dado-ao-banco.vercel.app" target="_blank" rel="noopener" style="color:var(--orange); text-decoration:none;">Abrir →</a>
+        </div>
       </div>
 
       <div class="card card-empty">
@@ -594,7 +600,7 @@
   <div class="footer-inner">
     <span>smartcityes.com.br</span>
     <span>Cidades Inteligentes · Espírito Santo</span>
-    <span>Site construído com ajuda do Claude, da Anthropic</span>
+    <span>Produção e Design: Vera Rosendo · Desenvolvimento técnico: Claude (AI)</span>
   </div>
 </footer>
 
