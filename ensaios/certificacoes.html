@@ -149,6 +149,21 @@
   @media (prefers-reduced-motion: reduce){
     *{scroll-behavior:auto !important;}
   }
+
+  /* menu de produções */
+  .menu{position:relative;}
+  .menu summary{list-style:none; cursor:pointer; font-size:14px; color:var(--text); border:1px solid var(--line); border-radius:999px; padding:7px 16px; user-select:none;}
+  .menu summary::-webkit-details-marker{display:none;}
+  .menu summary:hover,.menu[open] summary{border-color:var(--orange); color:var(--orange);}
+  .menu summary:focus-visible{outline:2px solid var(--orange); outline-offset:3px;}
+  .menu-panel{position:absolute; right:0; top:calc(100% + 12px); width:min(340px, calc(100vw - 32px)); max-height:75vh; overflow:auto; background:var(--bg-raised); border:1px solid var(--line); border-radius:12px; padding:18px 20px; box-shadow:0 20px 50px rgba(0,0,0,0.5); z-index:60;}
+  .menu-panel h4{font-family:'Inter Tight', sans-serif; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--orange); margin:14px 0 6px; font-weight:600;}
+  .menu-panel h4:first-child{margin-top:0;}
+  .menu-panel a{display:block; padding:7px 0; font-size:14px; color:var(--text-dim); text-decoration:none; line-height:1.35;}
+  .menu-panel a:hover,.menu-panel a:focus-visible{color:var(--text);}
+  .menu-panel .so-mobile{display:none;}
+  .nav-right{display:flex; align-items:center; gap:20px;}
+  @media (max-width:640px){ .menu-panel .so-mobile{display:block;} }
 </style>
 </head>
 <body>
@@ -156,7 +171,31 @@
 <header>
   <nav class="nav">
     <a href="../index.html" class="logo">smartcity<span>es</span></a>
+    <div class="nav-right">
     <a href="../index.html#producoes" class="voltar">← Produções</a>
+    <details class="menu">
+      <summary>Menu</summary>
+      <div class="menu-panel">
+        <h4>Aprenda o básico</h4>
+        <a href="definicao-cidade-inteligente.html">O que é uma Cidade Inteligente</a>
+        <a href="glossario.html">Glossário</a>
+        <a href="objetivos-carta.html">Os 8 objetivos da Carta</a>
+        <h4>Governo e dados</h4>
+        <a href="e-governo.html">e-Governo</a>
+        <a href="e-democracia.html">e-Democracia</a>
+        <a href="big-data.html">Big Data, dados abertos e LGPD</a>
+        <a href="certificacoes.html">Certificações</a>
+        <h4>Reflexões</h4>
+        <a href="admiravel-mundo-novo.html">Oh, Admirável Mundo Novo!</a>
+        <a href="fundamentos-cidade-humana.html">Humana, uma Cidade Inteligente</a>
+        <a href="arte-tecnologia-escola.html">Arte, tecnologia e escola</a>
+        <h4>Parceria</h4>
+        <a href="https://do-dado-ao-banco.vercel.app" target="_blank" rel="noopener">Do Dado ao Banco ↗</a>
+        <h4>Início</h4>
+        <a href="../index.html#producoes">Todas as produções</a>
+      </div>
+    </details>
+    </div>
   </nav>
 </header>
 
@@ -213,5 +252,10 @@
   </div>
 </footer>
 
+<script>
+(function(){var m=document.querySelector('.menu');if(!m)return;
+document.addEventListener('click',function(e){if(m.open&&(!m.contains(e.target)||e.target.closest('a')))m.open=false;});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')m.open=false;});})();
+</script>
 </body>
 </html>
