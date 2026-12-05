@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data lake: o caso do Rio de Janeiro e os 5 Vs do Big Data · SmartcityES</title>
+<meta name="description" content="O que é um data lake, como a Prefeitura do Rio reuniu seus dados em um só lugar e o que os 5 Vs do Big Data (volume, velocidade, variedade, veracidade e valor) significam na rotina de uma cidade.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartcityES">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Data lake: o caso do Rio de Janeiro e os 5 Vs do Big Data · SmartcityES">
+<meta property="og:description" content="O que é um data lake, como a Prefeitura do Rio reuniu seus dados em um só lugar e o que os 5 Vs do Big Data (volume, velocidade, variedade, veracidade e valor) significam na rotina de uma cidade.">
+<meta property="og:url" content="https://smartcityes.com.br/ensaios/data-lake-rio.html">
+<meta property="og:image" content="https://smartcityes.com.br/compartilhar.jpg">
+<meta property="og:image:secure_url" content="https://smartcityes.com.br/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SmartcityES: cidades que aprendem, decidem e evoluem">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://smartcityes.com.br/ensaios/data-lake-rio.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D0E12;
+    --bg-raised:#15171D;
+    --line:#24262E;
+    --orange:#FF5A00;
+    --text:#F4F3F0;
+    --text-dim:#9C9DA5;
+    --text-faint:#5C5D66;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Inter Tight', sans-serif;
+    font-weight:600;
+    letter-spacing:-0.02em;
+  }
+  a{color:inherit;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--orange); outline-offset:3px;}
+
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(13,14,18,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 32px;
+    max-width:760px; margin:0 auto;
+  }
+  .logo{font-family:'Inter Tight', sans-serif; font-weight:700; font-size:18px;}
+  .logo span{color:var(--orange);}
+  .voltar{font-size:14px; color:var(--text-dim); text-decoration:none;}
+  .voltar:hover{color:var(--text);}
+
+  article{
+    max-width:680px;
+    margin:0 auto;
+    padding:80px 32px 120px;
+  }
+  .tag{
+    display:inline-block;
+    font-size:12px; font-weight:600; letter-spacing:0.1em;
+    color:var(--orange); text-transform:uppercase;
+    margin-bottom:20px;
+  }
+  h1.titulo{
+    font-size:clamp(30px, 5vw, 42px);
+    line-height:1.15;
+    margin-bottom:20px;
+  }
+  .autoria{
+    font-size:14px;
+    color:var(--text-faint);
+    padding-bottom:36px;
+    margin-bottom:36px;
+    border-bottom:1px solid var(--line);
+  }
+  .corpo p{
+    text-align:justify; hyphens:auto; -webkit-hyphens:auto;
+    font-size:17px;
+    color:#DEDCD6;
+    margin-bottom:22px;
+  }
+  .corpo h2{
+    font-size:21px;
+    margin-top:48px;
+    margin-bottom:18px;
+    color:var(--text);
+  }
+  .corpo em{
+    color:var(--orange);
+    font-style:normal;
+  }
+  blockquote{
+    margin:44px 0;
+    padding:24px 28px;
+    background:var(--bg-raised);
+    border-left:3px solid var(--orange);
+    border-radius:0 6px 6px 0;
+    font-size:16px;
+    color:var(--text-dim);
+    font-style:italic;
+  }
+  blockquote cite{
+    display:block;
+    margin-top:12px;
+    font-size:13px;
+    font-style:normal;
+    color:var(--text-faint);
+  }
+  .corpo ul,.corpo ol{margin:0 0 22px 22px; color:#DEDCD6; font-size:17px;}
+  .corpo li{margin-bottom:10px; text-align:justify; hyphens:auto; -webkit-hyphens:auto;}
+  .corpo a{color:var(--orange);}
+  .refs{margin-top:44px; padding-top:24px; border-top:1px solid var(--line); font-size:14px; color:var(--text-dim);}
+  .refs h2{font-size:16px; margin:0 0 14px;}
+  .refs li{font-size:14px; color:var(--text-dim);}
+  .rodape-artigo{
+    margin-top:56px;
+    padding-top:28px;
+    border-top:1px solid var(--line);
+  }
+  .rodape-artigo a{
+    font-size:14px; font-weight:600;
+    color:var(--orange);
+    text-decoration:none;
+  }
+
+  footer{padding:40px 32px; border-top:1px solid var(--line);}
+  .footer-inner{
+    max-width:680px; margin:0 auto;
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:12px;
+    font-size:13px; color:var(--text-faint);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{scroll-behavior:auto !important;}
+  }
+
+  /* menu de produções */
+  .menu{position:relative;}
+  .menu summary{list-style:none; cursor:pointer; font-size:14px; color:var(--text); border:1px solid var(--line); border-radius:999px; padding:7px 16px; user-select:none;}
+  .menu summary::-webkit-details-marker{display:none;}
+  .menu summary:hover,.menu[open] summary{border-color:var(--orange); color:var(--orange);}
+  .menu summary:focus-visible{outline:2px solid var(--orange); outline-offset:3px;}
+  .menu-panel{position:absolute; right:0; top:calc(100% + 12px); width:min(340px, calc(100vw - 32px)); max-height:75vh; overflow:auto; background:var(--bg-raised); border:1px solid var(--line); border-radius:12px; padding:18px 20px; box-shadow:0 20px 50px rgba(0,0,0,0.5); z-index:60;}
+  .menu-panel h4{font-family:'Inter Tight', sans-serif; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--orange); margin:14px 0 6px; font-weight:600;}
+  .menu-panel h4:first-child{margin-top:0;}
+  .menu-panel a{display:block; padding:7px 0; font-size:14px; color:var(--text-dim); text-decoration:none; line-height:1.35;}
+  .menu-panel a:hover,.menu-panel a:focus-visible{color:var(--text);}
+  .menu-panel .so-mobile{display:none;}
+  .nav-right{display:flex; align-items:center; gap:20px;}
+  @media (max-width:640px){ .menu-panel .so-mobile{display:block;} }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="../index.html" class="logo">smartcity<span>es</span></a>
+    <div class="nav-right">
+    <a href="../index.html#producoes" class="voltar">← Produções</a>
+    <details class="menu">
+      <summary>Menu</summary>
+      <div class="menu-panel">
+        <h4>Aprenda o básico</h4>
+        <a href="definicao-cidade-inteligente.html">O que é uma Cidade Inteligente</a>
+        <a href="glossario.html">Glossário</a>
+        <a href="objetivos-carta.html">Os 8 objetivos da Carta</a>
+        <h4>Governo e dados</h4>
+        <a href="e-governo.html">e-Governo</a>
+        <a href="e-democracia.html">e-Democracia</a>
+        <a href="big-data.html">Big Data, dados abertos e LGPD</a>
+        <a href="data-lake-rio.html">Data lake e os 5 Vs</a>
+        <a href="certificacoes.html">Certificações</a>
+        <h4>Reflexões</h4>
+        <a href="admiravel-mundo-novo.html">Oh, Admirável Mundo Novo!</a>
+        <a href="fundamentos-cidade-humana.html">Humana, uma Cidade Inteligente</a>
+        <a href="arte-tecnologia-escola.html">Arte, tecnologia e escola</a>
+        <h4>Parceria</h4>
+        <a href="https://do-dado-ao-banco.vercel.app" target="_blank" rel="noopener">Do Dado ao Banco ↗</a>
+        <h4>Início</h4>
+        <a href="../index.html#producoes">Todas as produções</a>
+      </div>
+    </details>
+    </div>
+  </nav>
+</header>
+
+<article>
+  <span class="tag">Explicativo</span>
+  <h1 class="titulo">Data lake: o caso do Rio de Janeiro e os 5 Vs do Big Data</h1>
+  <p class="autoria">Por Equipe SmartcityES</p>
+
+  <div class="corpo">
+    <p>Imagine uma prefeitura em que cada secretaria guarda seus dados em uma gaveta diferente: o transporte numa planilha, a educação em outro sistema, as chuvas em um terceiro. Para responder a uma pergunta simples, como "onde as chuvas atrapalham mais o trânsito?", alguém precisa abrir todas as gavetas e juntar o que encontrar. O <em>data lake</em> (em português, "lago de dados") é uma tentativa de resolver exatamente isso. Este texto continua o nosso <a href="big-data.html">Big Data, dados abertos e LGPD</a>: lá explicamos o conceito, aqui vamos a um caso real e aos exemplos do dia a dia da cidade.</p>
+
+    <h2>O que é um data lake</h2>
+    <p>Um data lake é um repositório central que recebe dados de várias origens, em vários formatos, e os mantém prontos para serem processados e consultados. A diferença para uma gaveta organizada (um banco de dados tradicional, em que tudo precisa caber em tabelas definidas de antemão) é que o lago aceita o dado como ele chega, e a organização acontece depois, quando alguém precisa usá-lo. Pense numa caixa onde cabem planilhas, fotos e leituras de sensores, e da qual se retira só o que a pergunta exige.</p>
+
+    <h2>O caso do Rio de Janeiro</h2>
+    <p>Em 10 de junho de 2022, a Prefeitura do Rio de Janeiro anunciou o Datalake. Segundo o Tecnoblog, trata-se de um repositório para armazenar, processar e disponibilizar informações de secretarias, autarquias e empresas municipais, aberto ao público por meio do portal Data.Rio. A iniciativa partiu do Escritório de Dados, vinculado ao Gabinete do Prefeito, e o Rio foi apontado como a primeira cidade brasileira a ter um escritório de dados ligado diretamente ao prefeito.</p>
+    <p>Alguns pontos do caso ajudam a entender o que um data lake faz na prática:</p>
+    <ul>
+      <li><strong>Várias fontes em um só lugar.</strong> A reportagem da Convergência Digital registra que o Datalake também recebe dados do aplicativo Waze: quando um usuário reclama de um buraco, por exemplo, a queixa chega direto à Secretaria de Conservação.</li>
+      <li><strong>Dados prontos para uso externo.</strong> O próximo Desafio COR, voltado à prevenção de enchentes e deslizamentos, contaria com dados pluviométricos, de satélite e de radar já disponibilizados no Datalake. A ideia, nas palavras de João Carabetta, chefe executivo de dados da cidade, é que o usuário conecte o projeto pessoal ou de sua empresa a "apenas um encanamento" da Prefeitura.</li>
+      <li><strong>Participação da sociedade.</strong> O objetivo declarado é que sociedade civil, universidades e empresas possam desenvolver projetos e pesquisas em benefício da cidade (Super Rádio Tupi).</li>
+      <li><strong>Infraestrutura em nuvem.</strong> O estudo de caso publicado pelo Google Cloud informa que o lançamento do data lake reuniu algumas das bases mais importantes da Prefeitura e que o serviço BigQuery se destacou pela facilidade de uso e pela possibilidade de escala. Por ser texto de um fornecedor, trate esse relato como uma fonte útil, mas interessada.</li>
+    </ul>
+    <p>A lição de gestão está na própria linguagem do caso: antes de analisar, a cidade precisou arrumar e integrar o que já tinha. É um trabalho pouco vistoso, mas sem ele nenhum painel bonito funciona.</p>
+
+    <h2>Os 5 Vs, com exemplos da cidade</h2>
+    <p>No texto anterior apresentamos os Vs de forma geral. Aqui, cada um ganha um exemplo urbano. Atenção: os exemplos abaixo são <strong>ilustrativos</strong>, pensados para facilitar a compreensão, e não dados medidos de uma cidade específica. Onde há fonte, ela é indicada.</p>
+    <ul>
+      <li><strong>Volume (quanto dado).</strong> Câmeras de trânsito gravam sem parar, todos os dias, em cada cruzamento monitorado. Uma única câmera já produz muito material; centenas delas, ao longo de meses, exigem um lugar próprio para guardar. Em escala mundial, o professor Mauricio Bouskela (Insper, 2024) lembra que coletivamente geramos 2,5 quintilhões de bytes de dados por dia, o que dá 2,5 com 18 zeros.</li>
+      <li><strong>Velocidade (quão rápido chega e precisa ser tratado).</strong> O GPS dos ônibus envia a posição do veículo a cada poucos instantes. Se a informação demora uma hora para ser usada, o ônibus que ela descreve já está em outro bairro. O caso do Rio tem relação direta com isso: segundo a imprensa especializada, o piloto do data lake, em 2021, trabalhou com dados de GPS de ônibus, BRTs e vans da Secretaria de Transportes.</li>
+      <li><strong>Variedade (quantos formatos).</strong> Uma prefeitura lida com planilhas de cadastro, fotos de buracos enviadas por moradores, leituras de sensores de chuva e imagens de satélite. Cada um tem formato e jeito de ser lido diferentes. O data lake existe justamente para receber essa mistura.</li>
+      <li><strong>Veracidade (quanto dá para confiar).</strong> Um sensor de chuva descalibrado, um endereço digitado errado ou uma planilha duplicada geram dado errado, e dado errado gera decisão errada: mandar a equipe para a rua que não alagou, ou deixar sem atendimento a que alagou. Sem veracidade, o volume só multiplica o erro.</li>
+      <li><strong>Valor (para que serve).</strong> Dado só vale quando ajuda alguém a decidir. Saber, por exemplo, em quais pontos a queixa de buraco se repete a cada chuva permite ao gestor priorizar o conserto e planejar a drenagem. O mesmo dado, parado numa pasta, não vale nada.</li>
+    </ul>
+
+    <h2>Cuidados antes de copiar o modelo</h2>
+    <ul>
+      <li><strong>Privacidade.</strong> Quanto mais dados reunidos, maior a responsabilidade. A Lei Geral de Proteção de Dados continua valendo para qualquer lago de dados público; veja o <a href="big-data.html">nosso texto sobre LGPD</a>.</li>
+      <li><strong>Governança.</strong> Alguém precisa responder por cada base: quem atualiza, quem corrige, quem pode acessar.</li>
+      <li><strong>Equipe e custo.</strong> O Rio contou com um escritório de dados dedicado. Cidades menores podem começar pequeno, integrando poucas bases e crescendo conforme a necessidade.</li>
+    </ul>
+
+    <h2>Para a nossa região</h2>
+    <p>O caso carioca levanta uma pergunta útil para o Espírito Santo: quais dados dos nossos municípios já existem, mas estão em gavetas separadas? Reuni-los não exige começar por um grande lago. Basta escolher uma pergunta que a cidade quer responder e ver quais bases ajudariam.</p>
+
+    <div class="refs">
+      <h2>Fontes</h2>
+      <ul>
+        <li>TECNOBLOG. <a href="https://tecnoblog.net/noticias/prefeitura-do-rio-de-janeiro-lanca-pagina-com-dados-abertos-sobre-a-cidade/" target="_blank" rel="noopener">Prefeitura do Rio de Janeiro lança página com dados abertos sobre a cidade</a>. 10 jun. 2022.</li>
+        <li>CONVERGÊNCIA DIGITAL. <a href="https://convergenciadigital.com.br/especial/cloud/rio-de-janeiro-monta-centro-de-dados-para-agilizar-servios-ao-cidado/" target="_blank" rel="noopener">Rio de Janeiro monta centro de dados para agilizar serviços ao cidadão</a>.</li>
+        <li>DPL NEWS. <a href="https://dplnews.com/brasil-prefeitura-do-rio-de-janeiro-apresenta-o-escritorio-de-dados-e-lanca-o-datalake/" target="_blank" rel="noopener">Prefeitura do Rio de Janeiro apresenta o Escritório de Dados e lança o Datalake</a>. 10 jun. 2022.</li>
+        <li>SUPER RÁDIO TUPI. <a href="https://www.tupi.fm/?p=1538029" target="_blank" rel="noopener">Prefeitura do Rio lança dados do COR em Datalake disponível ao cidadão</a>.</li>
+        <li>GOOGLE CLOUD. <a href="https://cloud.google.com/customers/intl/pt-br/escritorio-de-dados-da-cidade-do-rio-de-janeiro?hl=pt-BR" target="_blank" rel="noopener">Escritório de Dados da Cidade do Rio de Janeiro</a> (estudo de caso de fornecedor).</li>
+        <li>BOUSKELA, Mauricio. <a href="https://www.insper.edu.br/pt/noticias/2024/2/o-futuro-no-presente" target="_blank" rel="noopener">O futuro no presente</a>. Insper, 2024.</li>
+        <li>SOUZA, Marcos de; ALMEIDA, Fernanda Gomes; SOUZA, Renato Rocha. <a href="https://repositorio.ufmg.br/bitstream/1843/40399/2/2018_O%20TERMO%20BIG%20DATA-%20quebra%20de%20paradigma%20dos%20n-V%e2%80%99s.pdf" target="_blank" rel="noopener">O termo Big Data: quebra de paradigma dos n-V's</a>. UFMG e FGV, c. 2018.</li>
+        <li>Portal de dados abertos do Rio: <a href="https://data.rio" target="_blank" rel="noopener">Data.Rio</a>.</li>
+        <li>Para aprofundar: MARQUESONE, Rosangela. <em>Big Data: técnicas e tecnologias para extração de valor dos dados</em>. Casa do Código, 2016. Indicação de leitura; este texto não reproduz trechos da obra.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rodape-artigo">
+    <a href="../index.html#producoes">← Voltar para Produções</a>
+  </div>
+</article>
+
+<footer>
+  <div class="footer-inner">
+    <span>smartcityes.com.br</span>
+    <span>Produção e Design: Vera Rosendo · Desenvolvimento técnico: Claude (AI)</span>
+  </div>
+</footer>
+
+<script>
+(function(){var m=document.querySelector('.menu');if(!m)return;
+document.addEventListener('click',function(e){if(m.open&&(!m.contains(e.target)||e.target.closest('a')))m.open=false;});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')m.open=false;});})();
+</script>
+</body>
+</html>
